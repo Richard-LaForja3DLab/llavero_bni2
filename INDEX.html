@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BNI · Llavero NFC Premium</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+      height: 100vh;
+      background: #19060a;
+      color: #f9fafb;
+    }
+
+    /* Fondo animado rojo BNI */
+    .bg {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 0%, #b91c1c, transparent 55%),
+        radial-gradient(circle at 80% 100%, #7f1d1d, transparent 60%),
+        #19060a;
+      animation: moveBg 18s infinite alternate ease-in-out;
+      z-index: -2;
+    }
+
+    @keyframes moveBg {
+      0% { transform: scale(1) translate(0, 0); }
+      100% { transform: scale(1.15) translate(-20px, -15px); }
+    }
+
+    /* Partículas */
+    .particles {
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(#f9731633 2px, transparent 2px);
+      background-size: 70px 70px;
+      animation: float 14s infinite linear;
+      z-index: -1;
+    }
+
+    @keyframes float {
+      from { transform: translateY(0); }
+      to   { transform: translateY(-260px); }
+    }
+
+    /* Tarjeta */
+    .container {
+      position: relative;
+      margin: auto;
+      margin-top: 8vh;
+      width: 90%;
+      max-width: 430px;
+      background: rgba(24, 24, 27, 0.9);
+      padding: 28px;
+      border-radius: 22px;
+      box-shadow: 0 0 30px #00000085;
+      backdrop-filter: blur(6px);
+      transition: transform 0.12s ease-out;
+    }
+
+    .header-bni {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .bni-title {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 0.13em;
+      color: #f97316;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .bni-subtitle {
+      font-size: 14px;
+      color: #e5e7eb;
+    }
+
+    /* Caja de pilar con colores BNI (blanco + rojo) */
+    .pill-box {
+      background: #ffffff;
+      border-radius: 16px;
+      border: 2px solid #B0171F;
+      padding: 18px 16px;
+      margin: 20px 0;
+      box-shadow: 0 0 18px #b0171f44;
+    }
+
+    .pill-title,
+    .pill-text {
+      opacity: 0;
+      transform: translateY(10px);
+      filter: blur(4px);
+      transition: 0.35s ease;
+    }
+
+    .pill-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #B0171F;
+      margin-bottom: 6px;
+      text-align: center;
+    }
+
+    .pill-text {
+      font-size: 14px;
+      color: #333333;
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    /* Clase de animación al mostrar */
+    .show {
+      opacity: 1 !important;
+      transform: translateY(0) !important;
+      filter: blur(0) !important;
+    }
+
+    .buttons {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: 0.22s;
+      box-shadow: 0 0 12px #f9731644;
+    }
+
+    .btn-primary {
+      background: #f97316;
+      color: #111827;
+    }
+
+    .btn-secondary {
+      background: #111827;
+      color: #f9fafb;
+      border: 1px solid #f97316aa;
+    }
+
+    .btn-ghost {
+      background: #1f2933;
+      color: #f9fafb;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 0 16px #f97316aa;
+    }
+
+    .footer-text {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 11px;
+      color: #9ca3af;
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        margin-top: 6vh;
+        padding: 22px;
+      }
+
+      .bni-title {
+        font-size: 22px;
+      }
+
+      .pill-title {
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="bg"></div>
+  <div class="particles"></div>
+
+  <div class="container" id="card">
+    <div class="header-bni">
+      <div class="bni-title">BNI</div>
+      <div class="bni-subtitle">Llavero NFC · Divers Game</div>
+    </div>
+
+    <div class="pill-box">
+      <div class="pill-title" id="pill-title"></div>
+      <div class="pill-text" id="pill-text"></div>
+    </div>
+
+    <div class="buttons">
+      <!-- Enlaces BNI -->
+      <a href="https://www.bniconnectglobal.com/" target="_blank" class="btn btn-secondary">
+        🔗 BNI Connect
+      </a>
+
+      <a href="https://chatgpt.com/g/g-67efe5107f588191afbbef476c7cb44a-bni-espana-slc-apoyo-a-miembros-v2"
+         target="_blank" class="btn btn-primary">
+        🤖 Agente IA BNI
+      </a>
+
+      <a href="https://www.bniespana.com/" target="_blank" class="btn btn-ghost">
+        🌐 Web oficial BNI España
+      </a>
+
+      <button class="btn btn-primary" onclick="nuevoPilar()">
+        🎲 Nuevo pilar
+      </button>
+
+      <!-- Botón voz sintética -->
+      <button class="btn btn-secondary" onclick="leerPilar()">
+        🔊 Escuchar pilar
+      </button>
+    </div>
+
+    <div class="footer-text">
+      Cada lectura NFC te recuerda un pilar de Divers Game.
+    </div>
+  </div>
+
+  <script>
+    // 🔧 100 PILARES BNI (LARGOS) PARA GAMIFICACIÓN
+    const pilares = [
+      { t: "Visibilidad profesional", d: "Cuanto más claro y consistente eres en tus presentaciones, más fácil es para tu grupo recordarte, recomendarte y confiar en ti." },
+      { t: "Credibilidad sostenida", d: "La credibilidad se construye con acciones repetidas. Cada compromiso cumplido refuerza tu reputación como miembro sólido y confiable." },
+      { t: "Reputación proactiva", d: "Tu manera de trabajar habla incluso cuando no estás presente. Cada referencia confirmada es un ladrillo más en tu reputación." },
+      { t: "Ser recordado", d: "No basta con ser bueno: debes ser visible, claro y memorable. Eso convierte contactos en oportunidades reales." },
+      { t: "Claridad en tu sector", d: "Cuando tu grupo entiende exactamente qué haces, a quién ayudas y cómo, las referencias fluyen con naturalidad y precisión." },
+      { t: "Consistencia semanal", d: "Cada semana sumas visibilidad. Al asistir, presentar y conectar de forma constante, tu valor se multiplica dentro del grupo." },
+      { t: "Especialización clara", d: "Elige una necesidad concreta y hazla fácil de recordar. Esa claridad permite que más miembros piensen en ti a diario." },
+      { t: "Tarjetas mentales claras", d: "La gente recomienda lo que entiende. Sé simple, directo y útil en tus presentaciones semanales." },
+      { t: "Coherencia profesional", d: "La coherencia entre tu mensaje, tu actitud y tus resultados crea credibilidad instantánea en todo tu entorno." },
+      { t: "Imagen de confianza", d: "Tu marca personal debe reflejar calidad, compromiso y profesionalidad. Esa imagen abre puertas y genera oportunidades." },
+
+      { t: "Dar referencias de calidad", d: "Una referencia no es un contacto: es una recomendación con propósito. Cuanta más información des, mayor es la probabilidad de éxito." },
+      { t: "Seguimiento estratégico", d: "Hacer seguimiento convierte referencias en resultados. Es la diferencia entre una oportunidad y un cliente ganado." },
+      { t: "Conectar con intención", d: "No conectes por conectar. Conecta para aportar valor, crear confianza y reforzar relaciones duraderas." },
+      { t: "Entender las necesidades del miembro", d: "Antes de referir, entiende qué busca la otra persona. Eso te permite recomendar con precisión y responsabilidad." },
+      { t: "Responsabilidad en las referencias", d: "Cada referencia que das lleva tu nombre. Darlas bien refuerza la confianza del grupo en ti y en tu criterio." },
+      { t: "Calidad sobre cantidad", d: "Más importante que dar muchas referencias es dar las correctas, las que generan resultados duraderos y satisfactorios." },
+      { t: "Preparar el terreno", d: "Una referencia sólida incluye una buena presentación. Explica quién es la persona, qué necesita y por qué confía en ti." },
+      { t: "Construir puentes reales", d: "Una referencia debe facilitar un encuentro, no solo intercambiar números. Tu labor es unir personas que encajen." },
+      { t: "Interés genuino", d: "Si quieres dar mejores referencias, escucha con interés. El detalle correcto puede abrir una oportunidad enorme." },
+      { t: "Referencias éticas", d: "Dar referencias solo cuando procede protege tu reputación y la del grupo, manteniendo un estándar profesional alto." },
+
+      { t: "La energía atrae oportunidades", d: "Llegar con buena actitud hace que los demás quieran escucharte, recomendarte y trabajar contigo." },
+      { t: "El poder de una sonrisa", d: "Una actitud abierta crea conexión inmediata. Es una herramienta de networking sencilla pero muy efectiva." },
+      { t: "Optimismo práctico", d: "La actitud positiva no es ignorar problemas, sino enfrentarlos con enfoque, creatividad y soluciones concretas." },
+      { t: "Mantener la motivación", d: "Tu entusiasmo es contagioso. Eleva el nivel de todo el grupo y genera un ambiente de crecimiento." },
+      { t: "Influencia positiva", d: "Tu actitud es un mensaje constante. Conviértela en una herramienta para inspirar a otros miembros." },
+      { t: "Pensamiento constructivo", d: "Usa tus palabras para construir, no para frenar. En networking, todo suma o resta." },
+      { t: "Ser parte de la solución", d: "En lugar de enfocarte en barreras, identifica oportunidades para avanzar y propón alternativas." },
+      { t: "Motivar desde el ejemplo", d: "Las actitudes se contagian. La tuya puede elevar el rendimiento del grupo entero." },
+      { t: "Seguir adelante", d: "Cuando las cosas no salen como esperas, mantén la actitud. La disciplina crea resultados con el tiempo." },
+      { t: "Cuidar tu entorno", d: "Rodéate de personas que crecen. Tu actitud es un reflejo del ambiente en el que te mueves." },
+
+      { t: "Compromiso con el grupo", d: "Asistir, participar y referir demuestra que eres un miembro en quien se puede confiar." },
+      { t: "Compromiso con tu negocio", d: "Si tú no estás comprometido con tu misión, es difícil que otros se arriesguen a recomendarte." },
+      { t: "Ser constante", d: "La constancia convierte esfuerzos pequeños en resultados grandes y sostenidos." },
+      { t: "Participación activa", d: "Los miembros más activos son los que más oportunidades reciben. La acción genera visibilidad." },
+      { t: "Cumplimiento de promesas", d: "Tu palabra es un contrato. Cumplirla te convierte en un referente dentro de tu grupo." },
+      { t: "Asistencia responsable", d: "Cada reunión importa. Tu presencia demuestra profesionalidad, respeto y compromiso." },
+      { t: "Referenciar con propósito", d: "Las referencias deben aportar valor real. Esa es la base del crecimiento sostenible del grupo." },
+      { t: "Ser parte del sistema", d: "BNI funciona porque es un sistema. Participar plenamente te acerca a los resultados que buscas." },
+      { t: "Acción inmediata", d: "Las oportunidades tienen vida corta. Actúa sin retrasos para aprovecharlas." },
+      { t: "Aportar siempre algo", d: "Cada reunión es una oportunidad de contribuir. Llega preparado para sumar, no solo para recibir." },
+
+      { t: "Liderazgo desde el ejemplo", d: "La mejor forma de liderar es hacer lo que esperas que otros hagan. Tu ejemplo habla más que tus palabras." },
+      { t: "Liderar es servir", d: "El liderazgo en BNI es servicio: ayudar a otros a crecer es lo que te convierte en líder." },
+      { t: "Ser guía", d: "Un buen líder acompaña, clarifica y apoya el éxito de otros miembros del grupo." },
+      { t: "Inspirar con tus actos", d: "Tu actitud, disciplina y compromiso inspiran más que cualquier discurso motivador." },
+      { t: "Escuchar para liderar", d: "El liderazgo nace de una escucha profunda y una comprensión real de las personas." },
+      { t: "Mantener el orden", d: "Un grupo disciplinado produce más negocios y mejores resultados para todos." },
+      { t: "Comunicación clara", d: "Un líder no complica; hace fácil entender lo importante y guía con claridad." },
+      { t: "Facilitar el trabajo de otros", d: "Un buen líder elimina barreras, simplifica procesos y facilita la acción." },
+      { t: "Coordinación estratégica", d: "El liderazgo eficaz organiza, estructura y alinea esfuerzos hacia objetivos comunes." },
+      { t: "Formar nuevos líderes", d: "El verdadero liderazgo es crear las condiciones para que otros crezcan contigo." },
+
+      { t: "Networking planificado", d: "El networking no es improvisación: es estrategia, seguimiento y relaciones continuas." },
+      { t: "Crear relaciones reales", d: "Conectar no es intercambiar tarjetas; es construir confianza a través del tiempo." },
+      { t: "Aportar primero", d: "Antes de pedir, da. Ese es el corazón del networking profesional." },
+      { t: "Entender a tu audiencia", d: "Saber qué necesita tu grupo te convierte en una pieza clave del equipo." },
+      { t: "Follow-up efectivo", d: "El verdadero networking ocurre después de la reunión con un buen seguimiento." },
+      { t: "Conectar inteligentemente", d: "Une personas que realmente se pueden ayudar entre sí. Ese es tu valor." },
+      { t: "Relaciones a largo plazo", d: "El networking profesional no es inmediato: es conexión continua con propósito." },
+      { t: "Ser interesante", d: "Comparte historias, éxitos y aprendizajes. Eso crea conexión rápida y profunda." },
+      { t: "Escucha activa", d: "Escuchar con atención te permite detectar oportunidades para otros miembros." },
+      { t: "Ser una fuente de valor", d: "Cuando aportas valor constantemente, la gente piensa en ti de forma natural." },
+
+      { t: "Aprender cada semana", d: "Cada formación te da herramientas nuevas para crecer profesionalmente." },
+      { t: "Actualizar tus habilidades", d: "En el mundo actual, aprender es parte del éxito continuo y sostenible." },
+      { t: "Invertir en ti", d: "Tu desarrollo profesional es la mejor inversión que puedes hacer." },
+      { t: "Aplicar lo aprendido", d: "La teoría solo sirve cuando la llevas a la práctica y la conviertes en resultados." },
+      { t: "Formarte como líder", d: "La formación te prepara para liderar y apoyar mejor a tu grupo." },
+      { t: "Aprender de otros", d: "Cada miembro tiene algo que enseñarte. Mantente abierto y curioso." },
+      { t: "Abrir la mente", d: "La formación rompe límites y te expone a nuevas oportunidades de negocio." },
+      { t: "Ser mejor cada día", d: "Pequeñas mejoras constantes crean grandes resultados a largo plazo." },
+      { t: "Formarse es crecer", d: "No hay crecimiento sólido sin aprendizaje continuo y consciente." },
+      { t: "Adquirir nuevas herramientas", d: "Cuantas más herramientas tienes, más oportunidades puedes aprovechar para ti y tu grupo." },
+
+      { t: "Confiar en el sistema", d: "El sistema BNI funciona cuando tú participas activamente y sigues sus pasos." },
+      { t: "Estructura que impulsa", d: "Las metodologías de BNI están diseñadas para generar negocios reales y medibles." },
+      { t: "Reglas que funcionan", d: "Cada norma del sistema existe para favorecer a los miembros y su crecimiento." },
+      { t: "Potencia del equipo", d: "El grupo multiplica los resultados individuales. Juntos avanzamos más rápido." },
+      { t: "Metodología probada", d: "BNI ha demostrado que el networking profesional sistematizado funciona." },
+      { t: "Acción repetida", d: "La repetición de acciones correctas construye resultados sólidos y estables." },
+      { t: "Presentaciones efectivas", d: "Una buena presentación semanal puede crear oportunidades inesperadas." },
+      { t: "Seguir la agenda", d: "La agenda está diseñada para maximizar el tiempo y los resultados del grupo." },
+      { t: "Roles que impulsan", d: "Cada rol en BNI existe para fortalecer el trabajo en equipo y el sistema." },
+      { t: "Medir resultados", d: "Lo que se mide, mejora. Haz seguimiento de tus esfuerzos y tus logros." },
+
+      { t: "Responsabilidad en tus acciones", d: "Tus resultados dependen directamente de tu compromiso, tu actitud y tus esfuerzos." },
+      { t: "Responsabilidad compartida", d: "El éxito del grupo es responsabilidad de todos sus miembros, no solo de unos pocos." },
+      { t: "Ser un miembro confiable", d: "Cumplir plazos y compromisos te convierte en una pieza clave del grupo." },
+      { t: "Cumplir con tu palabra", d: "Cada promesa que cumples fortalece tu credibilidad y la de tu profesión." },
+      { t: "Actuar con integridad", d: "La integridad es la base de toda relación profesional duradera." },
+      { t: "Hacer lo que dices", d: "La coherencia entre tus palabras y tus acciones es tu mejor carta de presentación." },
+      { t: "Ser claro y directo", d: "La comunicación honesta evita malentendidos y fortalece vínculos." },
+      { t: "Mostrar profesionalidad", d: "Tu comportamiento habla por ti antes que tus palabras. Cuídalo." },
+      { t: "Aceptar retos", d: "El crecimiento ocurre cuando aceptas desafíos y los enfrentas con responsabilidad." },
+      { t: "Ser accountable", d: "Asumir la responsabilidad de tus resultados es un sello de liderazgo profesional." },
+
+      { t: "Mentalidad Givers Gain", d: "Dar primero no es una frase; es la estrategia que transforma conexiones en relaciones duraderas." },
+      { t: "Enfoque a largo plazo", d: "Las mejores relaciones no se miden en días, sino en años de colaboración." },
+      { t: "Ser parte de algo grande", d: "BNI funciona porque miles de profesionales comparten la misma mentalidad de crecimiento." },
+      { t: "Mentalidad de abundancia", d: "Hay suficiente negocio para todos cuando compartimos y crecemos juntos." },
+      { t: "Decidir crecer", d: "El éxito comienza con una decisión firme y sostenida en el tiempo." },
+      { t: "Relaciones antes que ventas", d: "La venta es una consecuencia natural de una relación sólida y honesta." },
+      { t: "Conectar con propósito", d: "No conectes por conectar; conecta para transformar la vida de otros." },
+      { t: "Buscar oportunidades", d: "Cada conversación puede esconder una oportunidad enorme si sabes escuchar." },
+      { t: "Tomar acción", d: "La intención sin acción es solo deseo. La acción repetida crea resultados." },
+      { t: "Ser memorable", d: "Las personas recomiendan a quienes dejan una huella positiva en ellas cada semana." }
+    ];
+
+    let audioCtx = null;
+    let cachedVoices = null;
+
+    function playBeep() {
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return;
+
+        if (!audioCtx) {
+          audioCtx = new AudioContext();
+        }
+
+        const duration = 0.18;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        osc.type = "sine";
+        osc.frequency.value = 880; // tono agudo suave
+
+        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(
+          0.0001,
+          audioCtx.currentTime + duration
+        );
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {
+        // Si el navegador bloquea audio, lo ignoramos
+      }
+    }
+
+    function nuevoPilar(skipSound) {
+      const pilar = pilares[Math.floor(Math.random() * pilares.length)];
+      const titleEl = document.getElementById("pill-title");
+      const textEl  = document.getElementById("pill-text");
+
+      // Quitar animación anterior
+      titleEl.classList.remove("show");
+      textEl.classList.remove("show");
+
+      setTimeout(() => {
+        titleEl.textContent = pilar.t;
+        textEl.textContent  = pilar.d;
+
+        titleEl.classList.add("show");
+        textEl.classList.add("show");
+
+        if (!skipSound) {
+          playBeep();
+        }
+      }, 150);
+    }
+
+    // Primer pilar al cargar (sin sonido para evitar bloqueo automático)
+    nuevoPilar(true);
+
+    // 🗣 Selección de voz española, priorizando Google Español (es-ES) femenina
+    function getSpanishVoice() {
+      if (!("speechSynthesis" in window)) return null;
+
+      if (!cachedVoices || !cachedVoices.length) {
+        cachedVoices = window.speechSynthesis.getVoices();
+      }
+      if (!cachedVoices || !cachedVoices.length) return null;
+
+      // Prioridad 1: voces Google en español
+      let voz = cachedVoices.find(v =>
+        v.lang.toLowerCase().startsWith("es") && /google/i.test(v.name)
+      );
+
+      // Prioridad 2: cualquier voz española con nombre femenino típico
+      if (!voz) {
+        voz = cachedVoices.find(v =>
+          v.lang.toLowerCase().startsWith("es") &&
+          /(female|mujer|laura|lucia|helena|sabina)/i.test(v.name)
+        );
+      }
+
+      // Prioridad 3: cualquier voz española
+      if (!voz) {
+        voz = cachedVoices.find(v =>
+          v.lang.toLowerCase().startsWith("es")
+        );
+      }
+
+      return voz || null;
+    }
+
+    // 🔊 FUNCIÓN: LEER PILAR CON VOZ SINTÉTICA
+    function leerPilar() {
+      const title = document.getElementById("pill-title")?.textContent || "";
+      const text  = document.getElementById("pill-text")?.textContent  || "";
+      const full  = (title ? title + ". " : "") + text;
+
+      if (!full.trim()) return;
+
+      if (!("speechSynthesis" in window)) {
+        alert("Este navegador no soporta voz sintética.");
+        return;
+      }
+
+      // Paramos cualquier locución anterior
+      window.speechSynthesis.cancel();
+
+      const utter = new SpeechSynthesisUtterance(full);
+      utter.lang  = "es-ES";
+      utter.rate  = 1;
+      utter.pitch = 1;
+
+      // Aseguramos que las voces estén cargadas
+      let voice = getSpanishVoice();
+      if (!voice && typeof window.speechSynthesis.onvoiceschanged !== "undefined") {
+        window.speechSynthesis.onvoiceschanged = () => {
+          cachedVoices = window.speechSynthesis.getVoices();
+        };
+      } else if (voice) {
+        utter.voice = voice;
+      }
+
+      window.speechSynthesis.speak(utter);
+    }
+
+    // Parallax suave de la tarjeta
+    document.addEventListener("mousemove", (e) => {
+      const card = document.getElementById("card");
+      if (!card) return;
+      const x = (window.innerWidth / 2 - e.clientX) / 30;
+      const y = (window.innerHeight / 2 - e.clientY) / 30;
+      card.style.transform = `translate(${x}px, ${y}px)`;
+    });
+  </script>
+</body>
+</html>
